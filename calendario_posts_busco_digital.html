@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário de Conteúdo - Busco Digital</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 40px;
+      color: #000;
+    }
+    h1 {
+      text-align: center;
+      color: #000;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 20px;
+      margin-bottom: 40px;
+    }
+    .post {
+      background-color: #fff;
+      padding: 20px;
+      border: 1px solid #000;
+      border-radius: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: 180px;
+    }
+    .post h2 {
+      font-size: 12px;
+      color: #000;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .post button {
+      margin-top: auto;
+      padding: 8px 14px;
+      font-size: 14px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .summary {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: #fff;
+      border: 1px solid #000;
+      border-radius: 10px;
+    }
+    .summary h3 {
+      color: #000;
+      margin-bottom: 10px;
+    }
+    .summary p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 14px;
+      color: #000;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #000;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calendário de Conteúdo - Busco Digital</h1>
+  <div class="calendar">
+    <!-- Posts in JS -->
+  </div>
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharModal()">&times;</span>
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-conteudo"></p>
+    </div>
+  </div>
+  <div class="summary">
+    <h3>Por que esses posts foram criados?</h3>
+    <p>Esses conteúdos foram pensados com base no dia a dia real das empresas que a Busco Digital atende: negócios que estão sobrecarregados, tentando dar conta da demanda, mas perdem clientes por falhas simples no atendimento.</p>
+    <p>Todos os posts tocam diretamente nas dores mais comuns: demora para responder, falta de organização, atendimento sem padrão, perda de vendas por esquecimento ou caos no WhatsApp.</p>
+    <p>A proposta é gerar identificação real, provocar reflexões e despertar o pensamento: "isso acontece comigo todo dia". Ao fazer isso, os conteúdos naturalmente conduzem para o valor da Busco Digital sem precisar empurrar uma venda.</p>
+    <p>São publicações que conversam com a rotina real do cliente — e por isso funcionam.</p>
+  </div>
+  <footer>
+    2025 - Tempest Marketing Digital / Todos os Direitos Reservados
+  </footer>
+
+  <script>
+    const posts = [
+      {
+        titulo: "1. Você já perdeu venda por demorar na resposta!",
+        conteudo: "O cliente manda “Oi, tem disponível?” às 13h27. Você responde às 15h46. Resultado: ele comprou com outro. Hoje, tempo de resposta é diferencial competitivo. Seu concorrente não é melhor. Ele só age mais rápido."
+      },
+      {
+        titulo: "2. Renner aumentou ticket com WhatsApp automatizado",
+        conteudo: "Cliente recebe sugestões de look com base em compras anteriores. Tudo automatizado: IA + histórico + comportamento. Vendas cruzadas, atendimento premium, experiência memorável. E você ainda manda: “Boa tarde, em que posso ajudar?” 🙃"
+      },
+      {
+        titulo: "3. Cliente que some nem sempre está desinteressado",
+        conteudo: "Você respondeu, ok. Mas orientou? Criou urgência? Indicou o caminho? Fez follow-up depois de 2 dias? A venda não morre por falta de resposta. Ela morre por falta de condução."
+      },
+      {
+        titulo: "4. O que o Nubank aprendeu com o Neymar e nunca mais errou",
+        conteudo: "Em 2020, Neymar ficou 40 minutos esperando resposta da Vivo no WhatsApp. Ele postou. Viralizou. Empresas como Nubank e Inter aprenderam: atendimento não é detalhe. É reputação. É público. É risco."
+      },
+      {
+        titulo: "5. Você investe em tráfego, mas seu atendimento converte?",
+        conteudo: "Atrair 100 leads por dia não adianta se o atendimento trava em 20. Sem histórico, sem padronização, sem resposta. Isso não é estratégia. É vazamento. Se o WhatsApp não vende sozinho, ele tá travando seu crescimento."
+      },
+      {
+        titulo: "6. Clínica faturou R$ 27 mil a mais só organizando o WhatsApp",
+        conteudo: "Sem gastar R$ 1 em anúncio. Apenas: FAQ automatizado, agendamento por bot, mensagem de lembrete e avaliação. Resultado? Mais pacientes. Mais confiança. Mais dinheiro com a mesma equipe."
+      },
+      {
+        titulo: "7. Você responde todo mundo... mas ninguém volta",
+        conteudo: "Você acha que atende bem. Mas não tem histórico. Não tem nutrição. Não tem pós-venda. Quem responde, atende. Quem cria jornada, fideliza. O lucro tá no retorno, não no primeiro contato."
+      },
+      {
+        titulo: "8. Confiaria R$ 50 mil/mês em um atendimento desorganizado?",
+        conteudo: "Sem histórico, sem rastreio, sem controle. Se o funcionário faltar, o cliente se perde. Se o lead voltar, ninguém lembra quem é. Faturamento sem processo é sorte. E sorte não paga boleto."
+      },
+      {
+        titulo: "9. Seu time não é ruim. Ele só tá afundando sem ferramenta",
+        conteudo: "Você cobra mais vendas, mas não entrega estrutura. Quer agilidade, mas o WhatsApp tá solto. Seu time tá apagando incêndio em vez de vender. Automação não é luxo. É kit básico de performance."
+      },
+      {
+        titulo: "10. Você parou de anotar pedido no caderninho. Mas o WhatsApp ainda é uma bagunça? Tá tudo errado!",
+        conteudo: "Você digitalizou estoque, caixa, pedidos... Mas o principal canal de contato com o cliente ainda funciona na base do improviso. Modernizar só metade da empresa é o mesmo que trocar a roda e continuar com o freio quebrado."
+      },
+      {
+        titulo: "11. O WhatsApp virou sua vitrine. E você tá de pijama",
+        conteudo: "É ali que o cliente pergunta, decide e te avalia. Só que quando ele entra, encontra resposta fria, bagunça e demora. A vitrine digital não perdoa descuido. Atendimento ruim não espanta só um cliente. Espanta todos."
+      },
+      {
+        titulo: "12. Pizzaria aumentou 30% nas vendas padronizando o WhatsApp",
+        conteudo: "Sem mudar o cardápio, sem baixar preço. Só organizando o atendimento: respostas rápidas, menu automático, confirmação de pedidos. O lucro veio com estrutura — não com mágica."
+      }
+    ];
+
+    const calendar = document.querySelector(".calendar");
+
+    posts.forEach((post, index) => {
+      const div = document.createElement("div");
+      div.className = "post";
+      div.innerHTML = `<h2>${post.titulo}</h2><button onclick="abrirModal(${index})">Ver conteúdo</button>`;
+      calendar.appendChild(div);
+    });
+
+    function abrirModal(index) {
+      document.getElementById("modal-titulo").innerText = posts[index].titulo;
+      document.getElementById("modal-conteudo").innerText = posts[index].conteudo;
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
